@@ -1,0 +1,145 @@
+<div class="container mt-4">
+  <!-- Top Section -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <div class="input-group">
+        <select class="form-select" [(ngModel)]="searchType" style="max-width: 150px;">
+          <option value="name">Name</option>
+          <option value="rollNumber">Roll Number</option>
+        </select>
+        <input type="text" class="form-control" placeholder="Search students..."
+               [(ngModel)]="searchTerm" (keyup.enter)="search()">
+        <button class="btn btn-outline-primary" (click)="search()">
+          <i class="fas fa-search"></i> Search
+        </button>
+        <button class="btn btn-outline-secondary" (click)="clearSearch()">
+          <i class="fas fa-times"></i> Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Right side buttons -->
+    <div class="col-md-4 text-end">
+      <button class="btn btn-primary me-2" (click)="openAddModal()">
+        <i class="fas fa-user-plus"></i> Add Student
+      </button>
+      <button class="btn btn-info me-2" (click)="openProfileModal()">
+        <i class="fas fa-user-circle"></i> View Profile
+      </button>
+      <button class="btn btn-success" (click)="loadAllStudents()">
+        <i class="fas fa-sync-alt"></i> Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="text-center my-3">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Students Table -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Roll Number</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredStudents">
+          <td>{{ student.id }}</td>
+          <td>{{ student.rollNumber }}</td>
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.department }}</td>
+          <td>{{ student.role }}</td>
+          <td>
+            <button class="btn btn-sm btn-warning me-2" (click)="openEditModal(student)">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="deleteStudent(student.id!)">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Edit Student Modal -->
+<div class="modal fade" [class.show]="isEditModalOpen" [style.display]="isEditModalOpen ? 'block' : 'none'">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Student</h5>
+        <button type="button" class="btn-close" (click)="closeEditModal()"></button>
+      </div>
+      <div class="modal-body">
+        <app-student-edit-form
+          [student]="selectedStudent!"
+          (save)="updateStudent($event)"
+          (cancel)="closeEditModal()">
+        </app-student-edit-form>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="isEditModalOpen" class="modal-backdrop fade show"></div>
+
+<!-- Add Student Modal -->
+<div class="modal fade" [class.show]="isAddModalOpen" [style.display]="isAddModalOpen ? 'block' : 'none'">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Add Student</h5>
+        <button type="button" class="btn-close" (click)="closeAddModal()"></button>
+      </div>
+      <div class="modal-body">
+        <app-student-edit-form
+          *ngIf="isAddModalOpen"
+          [student]="selectedStudent!"
+          [isAdminMode]="false"
+          (save)="addStudent($event)"
+          (cancel)="closeAddModal()">
+        </app-student-edit-form>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="isAddModalOpen" class="modal-backdrop fade show"></div>
+
+<!-- Admin Profile Modal -->
+<div class="modal fade" [class.show]="isProfileModalOpen" [style.display]="isProfileModalOpen ? 'block' : 'none'">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">My Profile</h5>
+        <button type="button" class="btn-close" (click)="closeProfileModal()"></button>
+      </div>
+      <div class="modal-body">
+       <app-admin-edit-form
+  [admin]="adminProfile!"
+  (save)="updateProfile($event)"
+  (cancel)="closeProfileModal()">
+</app-admin-edit-form>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="isProfileModalOpen" class="modal-backdrop fade show"></div>

@@ -1,0 +1,28 @@
+/* You can add global styles to this file, and also import other style files */
+/* Navbar hover effect */
+.navbar .nav-link {
+  color: #ddd !important;
+  transition: color 0.3s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.navbar .nav-link:hover {
+  color: #fff !important;
+  transform: scale(1.1);
+}
+
+/* Active link */
+.navbar .nav-link.active {
+  color: #0d6efd !important;
+  font-weight: bold;
+  border-bottom: 2px solid #0d6efd;
+}
+
+/* Smooth page load animation */
+.container {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}

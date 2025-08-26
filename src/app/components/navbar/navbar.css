@@ -1,0 +1,58 @@
+/* Navbar base */
+.navbar {
+  transition: all 0.3s ease-in-out;
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+  color: #f8f9fa !important;
+  letter-spacing: 0.5px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+  color: #00d4ff !important;
+}
+
+/* Nav links */
+.nav-link {
+  font-size: 1rem;
+  margin-left: 15px;
+  color: #ddd !important;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #00d4ff !important;
+  transform: translateY(-2px);
+}
+
+/* Active link underline animation */
+.nav-link.active::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background-color: #00d4ff;
+  width: 100%;
+  margin-top: 3px;
+  border-radius: 3px;
+  animation: expand 0.3s ease-in-out;
+}
+
+@keyframes expand {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Logout special hover */
+.logout-link {
+  color: #ff4d4d !important;
+  font-weight: bold;
+}
+
+.logout-link:hover {
+  color: #ff1a1a !important;
+  transform: scale(1.05);
+}
